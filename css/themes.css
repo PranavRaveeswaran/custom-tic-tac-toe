@@ -1,0 +1,152 @@
+:root,
+:root[data-theme="dark"]
+{
+    --background-color: #141821;
+    --text-color: #ffffff;
+    --muted-text-color: #a5acb8;
+
+    --accent-color: #77aaff;
+    --button-text-color: #141821;
+
+    --panel-background: #1b2230;
+    --cell-background: #252b36;
+    --hover-background: #344158;
+
+    --border-color: #404959;
+    --strong-border-color: #59677d;
+
+    --player-x-color: #77aaff;
+    --player-o-color: #f5ad69;
+
+    --active-color: #e9c46a;
+    --last-move-color: #c084fc;
+    --draw-color: #a5acb8;
+
+    --winning-color: #66d5a1;
+    --winning-background: #204b3c;
+
+    --active-glow: rgba(233, 196, 106, 0.35);
+    --winning-glow: rgba(102, 213, 161, 0.60);
+
+    --modal-background: rgba(0, 0, 0, 0.85);
+
+    --settings-gear-color: #77aaff;
+    --settings-ring-color: #252b36;
+    --settings-center-color: #77aaff;
+
+    color-scheme: dark;
+}
+
+:root[data-theme="classic"]
+{
+    --background-color: #f5f5f5;
+    --text-color: #222222;
+    --muted-text-color: #64748b;
+
+    --accent-color: #2563eb;
+    --button-text-color: #ffffff;
+
+    --panel-background: #ffffff;
+    --cell-background: #e8edf3;
+    --hover-background: #dbeafe;
+
+    --border-color: #a0aec0;
+    --strong-border-color: #64748b;
+
+    --player-x-color: #2563eb;
+    --player-o-color: #c2410c;
+
+    --active-color: #a16207;
+    --last-move-color: #9333ea;
+    --draw-color: #64748b;
+
+    --winning-color: #15803d;
+    --winning-background: #dcfce7;
+
+    --active-glow: rgba(161, 98, 7, 0.25);
+    --winning-glow: rgba(21, 128, 61, 0.35);
+
+    --modal-background: rgba(0, 0, 0, 0.55);
+
+    --settings-gear-color: #475569;
+    --settings-ring-color: #ffffff;
+    --settings-center-color: #2563eb;
+
+    color-scheme: light;
+}
+
+:root[data-theme="retro"]
+{
+    --background-color: #241b30;
+    --text-color: #f5e4cb;
+    --muted-text-color: #c8b5d0;
+
+    --accent-color: #f5c451;
+    --button-text-color: #241b30;
+
+    --panel-background: #38283f;
+    --cell-background: #493047;
+    --hover-background: #60405e;
+
+    --border-color: #916b94;
+    --strong-border-color: #b08ab3;
+
+    --player-x-color: #f5c451;
+    --player-o-color: #e879b9;
+
+    --active-color: #fb923c;
+    --last-move-color: #c4b5fd;
+    --draw-color: #c8b5d0;
+
+    --winning-color: #86efac;
+    --winning-background: #244638;
+
+    --active-glow: rgba(251, 146, 60, 0.35);
+    --winning-glow: rgba(134, 239, 172, 0.50);
+
+    --modal-background: rgba(0, 0, 0, 0.80);
+
+    --settings-gear-color: #f5c451;
+    --settings-ring-color: #493047;
+    --settings-center-color: #e879b9;
+
+    color-scheme: dark;
+}
+
+:root[data-theme="ocean"]
+{
+    --background-color: #082f49;
+    --text-color: #e0f2fe;
+    --muted-text-color: #a5d8e8;
+
+    --accent-color: #67e8f9;
+    --button-text-color: #082f49;
+
+    --panel-background: #103d55;
+    --cell-background: #164e63;
+    --hover-background: #1e647b;
+
+    --border-color: #32768b;
+    --strong-border-color: #5099ac;
+
+    --player-x-color: #67e8f9;
+    --player-o-color: #fdba74;
+
+    --active-color: #fde047;
+    --last-move-color: #c4b5fd;
+    --draw-color: #a5d8e8;
+
+    --winning-color: #5ee9a0;
+    --winning-background: #145044;
+
+    --active-glow: rgba(253, 224, 71, 0.35);
+    --winning-glow: rgba(94, 233, 160, 0.50);
+
+    --modal-background: rgba(0, 0, 0, 0.80);
+
+    --settings-gear-color: #67e8f9;
+    --settings-ring-color: #164e63;
+    --settings-center-color: #38bdf8;
+
+    color-scheme: dark;
+}

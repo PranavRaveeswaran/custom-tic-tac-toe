@@ -1,0 +1,875 @@
+:root
+{
+    --settings-animation-duration: 1s;
+}
+
+body
+{
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    text-align: center;
+}
+
+h1
+{
+    color: var(--accent-color);
+}
+
+#board
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+
+    width: 90%;
+    max-width: 300px;
+
+    margin: 30px auto;
+}
+
+.cell
+{
+    aspect-ratio: 1 / 1;
+
+    background-color: var(--cell-background);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.cell:hover
+{
+    background-color: var(--hover-background);
+}
+
+#restart
+{
+    padding: 12px 24px;
+
+    background-color: var(--accent-color);
+    color: var(--button-text-color);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cell.x
+{
+    color: var(--player-x-color);
+}
+
+.cell.o
+{
+    color: var(--player-o-color);
+}
+
+
+.cell.last-move
+{
+    border: 2px solid var(--last-move-color);
+}
+
+.cell.winning
+{
+    background-color: var(--winning-background);
+    border: 2px solid var(--winning-color);
+}
+
+.cell:disabled
+{
+    cursor: default;
+    opacity: 1;
+}
+
+.cell:disabled:not(.winning)
+{
+    background-color: var(--cell-background);
+}
+
+#status.winner
+{
+    color: var(--winning-color);
+    font-weight: bold;
+}
+
+#status.draw
+{
+    color: var(--draw-color);
+    font-weight: bold;
+}
+
+#mode-container
+{
+    margin: 20px auto;
+}
+
+#game-mode
+{
+    padding: 8px 12px;
+
+    background-color: var(--cell-background);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#type-container
+{
+    margin: 20px auto;
+}
+
+#game-type
+{
+    padding: 8px 12px;
+
+    background-color: var(--cell-background);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#game-mode option,
+#game-type option,
+.settings-section select option
+{
+    background-color: var(--cell-background);
+    color: var(--text-color);
+}
+
+[hidden]
+{
+    display: none !important;
+}
+
+#advanced-board
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+
+    width: 95%;
+    max-width: 540px;
+
+    margin: 25px auto;
+}
+
+.inner-board
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 3px;
+    padding: 5px;
+
+    min-width: 0;
+
+    background-color: var(--panel-background);
+
+    border: 2px solid var(--strong-border-color);
+    border-radius: 8px;
+}
+
+.advanced-cell
+{
+    min-width: 0;
+    padding: 0;
+
+    font-size: clamp(14px, 4vw, 28px);
+    border-radius: 4px;
+}
+
+.inner-board.active-board
+{
+    border-color: var(--active-color);
+
+    box-shadow: 0 0 8px var(--active-glow);
+}
+
+.inner-board.inactive-board
+{
+    border-color: var(--border-color);
+
+    opacity: 0.65;
+}
+
+.inner-board
+{
+    transition:
+        border-color 0.2s,
+        opacity 0.2s,
+        box-shadow 0.2s;
+}
+
+.inner-board
+{
+    position: relative;
+}
+
+.board-overlay
+{
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: clamp(40px, 15vw, 110px);
+
+    font-weight: bold;
+
+    pointer-events: none;
+}
+
+.inner-board.closed-board
+{
+    opacity: 1;
+
+    box-shadow: none;
+}
+
+.closed-board .advanced-cell
+{
+    opacity: 0.20;
+}
+
+.inner-board.claimed-x
+{
+    border-color: var(--player-x-color);
+}
+
+.claimed-x .board-overlay
+{
+    color: var(--player-x-color);
+}
+
+.inner-board.claimed-o
+{
+    border-color: var(--player-o-color);
+}
+
+.claimed-o .board-overlay
+{
+    color: var(--player-o-color);
+}
+
+.inner-board.drawn-board
+{
+    border-color: var(--draw-color);
+}
+
+.drawn-board .board-overlay
+{
+    color: var(--draw-color);
+}
+
+.inner-board.winning-board
+{
+    border-color: var(--winning-color);
+
+    background-color: var(--winning-background);
+
+    box-shadow: 0 0 15px var(--winning-glow);
+
+    opacity: 1;
+}
+
+.board-label
+{
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: clamp(10px, 2.5vw, 14px);
+    font-weight: bold;
+    color: var(--muted-text-color);
+    padding: 2px 0;
+}
+
+.active-board .board-label
+{
+    color: var(--active-color);
+}
+
+.board-overlay
+{
+    top: 24px;
+}
+
+.claimed-x .board-label
+{
+    color: var(--player-x-color);
+}
+
+.claimed-o .board-label
+{
+    color: var(--player-o-color);
+}
+
+.drawn-board .board-label
+{
+    color: var(--draw-color);
+}
+
+.winning-board .board-label
+{
+    color: var(--winning-color);
+}
+
+#zoom-container
+{
+    position: fixed;
+    inset: 0;
+
+    background-color: var(--modal-background);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+
+    overflow-y: auto;
+}
+
+#zoom-panel
+{
+    width: 90%;
+    max-width: 400px;
+
+    padding: 15px;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+#zoom-board
+{
+    width: 100%;
+}
+
+#zoom-board .inner-board
+{
+    padding: 10px;
+
+    gap: 6px;
+}
+
+#zoom-board .advanced-cell
+{
+    font-size: clamp(30px, 10vw, 65px);
+
+    border-radius: 8px;
+}
+
+#zoom-board .board-label
+{
+    font-size: 18px;
+
+    padding: 5px;
+}
+
+#zoom-board .board-overlay
+{
+    font-size: clamp(100px, 35vw, 220px);
+
+    top: 36px;
+}
+
+#zoom-status
+{
+    font-size: 15px;
+
+    margin: 5px 0 15px;
+}
+
+#zoom-out
+{
+    margin-top: 20px;
+
+    padding: 12px 20px;
+
+    background-color: var(--accent-color);
+    color: var(--button-text-color);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+#advanced-board.magnification-enabled .inner-board
+{
+    cursor: zoom-in;
+}
+
+#advanced-board.magnification-enabled .advanced-cell
+{
+    pointer-events: none;
+}
+
+.board-label
+{
+    background: transparent;
+
+    border: none;
+
+    font-family: inherit;
+
+    cursor: zoom-in;
+}
+
+#advanced-board .board-label:hover
+{
+    text-decoration: underline;
+}
+
+#zoom-board .board-label
+{
+    cursor: default;
+
+    pointer-events: none;
+}
+
+.cell:not(:disabled):hover
+{
+    background-color: var(--hover-background);
+
+    box-shadow: inset 0 0 0 1px var(--accent-color);
+}
+
+#settings-icon
+{
+    width: 100%;
+    height: 100%;
+
+    transform-origin: center;
+}
+
+.settings-gear
+{
+    fill: var(--settings-gear-color);
+}
+
+.settings-ring
+{
+    fill: var(--settings-ring-color);
+}
+
+.settings-center
+{
+    fill: var(--settings-center-color);
+}
+
+#settings-button
+{
+    position: fixed;
+
+    top: 15px;
+    right: 15px;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 6px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--cell-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    z-index: 100;
+}
+
+#settings-button:hover
+{
+    background-color: var(--hover-background);
+}
+
+#settings-container
+{
+    position: fixed;
+
+    inset: 0;
+
+    background-color: var(--modal-background);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    box-sizing: border-box;
+
+    z-index: 1100;
+}
+
+#settings-panel
+{
+    width: 100%;
+    max-width: 380px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    background-color: var(--panel-background);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    text-align: left;
+}
+
+.settings-header
+{
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.settings-header h2
+{
+    margin: 0;
+
+    color: var(--accent-color);
+}
+
+#close-settings
+{
+    background: transparent;
+    color: var(--text-color);
+
+    border: none;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.settings-section
+{
+    padding: 15px 0;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.settings-section h3
+{
+    margin: 0 0 12px;
+
+    font-size: 13px;
+
+    color: var(--muted-text-color);
+
+    text-transform: uppercase;
+}
+
+.settings-section label
+{
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+}
+
+.settings-section select
+{
+    width: 100%;
+
+    padding: 10px;
+
+    box-sizing: border-box;
+
+    background-color: var(--cell-background);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.settings-description
+{
+    font-size: 13px;
+
+    color: var(--muted-text-color);
+
+    line-height: 1.5;
+}
+
+#settings-done
+{
+    width: 100%;
+
+    padding: 12px;
+
+    background-color: var(--accent-color);
+    color: var(--button-text-color);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+h1
+{
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+@media (max-width: 600px)
+{
+    h1
+    {
+        font-size: 24px;
+    }
+}
+
+@keyframes rotateSettingsGear
+{
+    from
+    {
+        transform: rotate(0deg);
+    }
+
+    to
+    {
+        transform: rotate(720deg);
+    }
+}
+
+#settings-icon.settings-spinning
+{
+    animation: rotateSettingsGear
+               var(--settings-animation-duration)
+               ease-in-out;
+}
+
+#settings-button:disabled
+{
+    cursor: wait;
+
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    #settings-icon.settings-spinning
+    {
+        animation-duration: 0.01s;
+    }
+}
+
+body,
+.cell,
+.inner-board,
+#settings-button,
+#settings-panel,
+#zoom-panel,
+#rules-panel,
+#rules-demo,
+.demo-cell,
+.demo-mini-board
+{
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.settings-gear,
+.settings-ring,
+.settings-center
+{
+    transition: fill 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    body,
+    .cell,
+    .inner-board,
+    #settings-button,
+    #settings-panel,
+    #zoom-panel,
+    #rules-panel,
+    #rules-demo,
+    .demo-cell,
+    .demo-mini-board,
+    .settings-gear,
+    .settings-ring,
+    .settings-center
+    {
+        transition: none;
+    }
+}
+
+html
+{
+    min-height: 100%;
+}
+
+body
+{
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 12px;
+
+    box-sizing: border-box;
+}
+
+button,
+select
+{
+    font-family: inherit;
+    touch-action: manipulation;
+}
+
+#status
+{
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#restart
+{
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px)
+{
+    #advanced-board
+    {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .inner-board
+    {
+        padding: 3px;
+        gap: 2px;
+    }
+
+    #mode-container,
+    #type-container
+    {
+        margin: 12px auto;
+    }
+
+    #game-mode,
+    #game-type
+    {
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    #status
+    {
+        font-size: 14px;
+    }
+
+    #settings-button
+    {
+        top: 10px;
+        right: 10px;
+
+        width: 38px;
+        height: 38px;
+    }
+
+    #settings-panel,
+    #rules-panel
+    {
+        max-height: 90dvh;
+    }
+
+    #zoom-panel
+    {
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
+}
+
+@media (min-width: 1200px) and (min-height: 900px)
+{
+    #board
+    {
+        max-width: 400px;
+    }
+
+    #board .cell
+    {
+        font-size: 48px;
+    }
+
+    #advanced-board
+    {
+        max-width: 720px;
+    }
+
+    #advanced-board .advanced-cell
+    {
+        font-size: 36px;
+    }
+
+    #advanced-board .board-label
+    {
+        font-size: 16px;
+    }
+
+    #advanced-board .board-overlay
+    {
+        font-size: 140px;
+    }
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Custom Tic Tac Toe</title>
+
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#141821">
+
+    <link rel="icon" type="image/png"
+          href="assets/icons/icon-192.png">
+
+    <link rel="apple-touch-icon"
+          href="assets/icons/icon-192.png">
+
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/rules.css">
+</head>
+
+<body>
+
+    <button id="settings-button"
+            type="button"
+            title="Settings"
+            aria-label="Open Settings">
+
+        <svg id="settings-icon"
+             viewBox="0 0 100 100"
+             aria-hidden="true">
+
+            <path class="settings-gear"
+                  d="M35 5
+                     Q50 20 65 5
+                     L83 16
+                     Q78 35 96 40
+                     L96 60
+                     Q78 65 83 84
+                     L65 95
+                     Q50 80 35 95
+                     L17 84
+                     Q22 65 4 60
+                     L4 40
+                     Q22 35 17 16
+                     Z"/>
+
+            <circle class="settings-ring"
+                    cx="50"
+                    cy="50"
+                    r="25"/>
+
+            <circle class="settings-center"
+                    cx="50"
+                    cy="50"
+                    r="17"/>
+
+        </svg>
+
+    </button>
+
+    <h1>Custom Tic Tac Toe</h1>
+
+    <div id="type-container">
+        <label for="game-type">Game Type:</label>
+
+        <select id="game-type">
+            <option value="basic">Basic</option>
+            <option value="advanced">Advanced</option>
+        </select>
+    </div>
+
+    <div id="mode-container">
+        <label for="game-mode">Game Mode:</label>
+
+        <select id="game-mode">
+            <option value="human">Human vs Human</option>
+            <option value="computer">Human vs Computer</option>
+        </select>
+    </div>
+
+    <p id="status">Current Player: X</p>
+
+    <div id="board">
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+
+        <button class="cell"></button>
+        <button class="cell"></button>
+        <button class="cell"></button>
+    </div>
+
+    <div id="advanced-board" hidden></div>
+
+    <div id="zoom-container" hidden>
+
+        <div id="zoom-panel">
+
+            <p id="zoom-status"></p>
+
+            <div id="zoom-board"></div>
+
+            <button id="zoom-out">
+                Back to All Boards
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="settings-container" hidden>
+
+        <div id="settings-panel"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="settings-title">
+
+            <div class="settings-header">
+
+                <h2 id="settings-title">Settings</h2>
+
+                <button id="close-settings"
+                        type="button"
+                        aria-label="Close Settings">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <div class="settings-section">
+
+                <h3>Appearance</h3>
+
+                <label for="theme-selector">
+                    Theme
+                </label>
+
+                <select id="theme-selector">
+
+                    <option value="classic">Classic</option>
+
+                    <option value="dark" selected>Dark</option>
+
+                    <option value="retro">Retro</option>
+
+                    <option value="ocean">Ocean</option>
+
+                </select>
+
+            </div>
+
+            <div class="settings-section">
+
+                <h3>Gameplay</h3>
+
+                <div id="magnification-container">
+
+                    <label for="magnification-mode">
+                        Board Magnification
+                    </label>
+
+                    <select id="magnification-mode">
+
+                        <option value="auto">
+                            Automatic (Default)
+                        </option>
+
+                        <option value="on">
+                            Always On
+                        </option>
+
+                        <option value="off">
+                            Off
+                        </option>
+
+                    </select>
+
+                    <p id="magnification-description"
+                       class="settings-description">
+
+                        Automatically magnify boards
+                        on smaller screens.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="settings-section">
+
+                <h3>Help</h3>
+
+                <button id="rules-button" type="button">
+
+                    Rules &amp; How to Play
+
+                </button>
+
+                <p class="settings-description">
+
+                    Learn the game through interactive examples.
+
+                </p>
+
+            </div>
+
+            <div class="settings-section">
+
+                <h3>About</h3>
+
+                <p>Custom Tic Tac Toe</p>
+
+                <p class="settings-description">
+                    Version 1.0 - Offline Edition
+                </p>
+
+            </div>
+
+            <button id="settings-done" type="button">
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="rules-container" hidden>
+
+        <div id="rules-panel"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="rules-title">
+
+            <div class="rules-header">
+
+                <h2 id="rules-title">
+
+                    Rules &amp; How to Play
+
+                </h2>
+
+                <button id="close-rules"
+                        type="button"
+                        aria-label="Close Rules">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+            <p id="rules-progress"></p>
+
+            <h3 id="rules-lesson-title"></h3>
+
+            <div id="rules-content"></div>
+
+            <div id="rules-demo"></div>
+
+            <div class="rules-navigation">
+
+                <button id="rules-previous" type="button">
+
+                    Previous
+
+                </button>
+
+                <span id="rules-page-number"></span>
+
+                <button id="rules-next" type="button">
+
+                    Next
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button id="restart">Restart Game</button>
+
+    <script src="js/board.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/basic.js"></script>
+    <script src="js/advanced.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/advanced-ai.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

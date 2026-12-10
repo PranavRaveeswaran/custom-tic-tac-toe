@@ -4,9 +4,11 @@ const settings = new Settings();
 
 const rules = new Rules();
 
+const splash = new Splash();
+
 const game = new BasicGame();
 
-const cells = document.querySelectorAll(".cell");
+const cells = document.querySelectorAll("#board .cell");
 
 const statusText = document.getElementById("status");
 
@@ -407,7 +409,9 @@ function isComputerTurn()
 
 function computerMove()
 {
-    if (!isComputerTurn() || aiThinking)
+    if (splash.isVisible() ||
+        !isComputerTurn() ||
+        aiThinking)
     {
         return;
     }
@@ -446,13 +450,9 @@ function computerMove()
         aiThinking = false;
 
         render();
+
     }, 350);
 }
-
-setTimeout(function()
-{
-    // Code to execute later.
-}, 350);
 
 function renderBoard()
 {
@@ -830,6 +830,11 @@ zoomContainer.addEventListener("click", function(event)
 
 document.addEventListener("keydown", function(event)
 {
+    if (splash.isVisible())
+    {
+        return;
+    }
+
     if (event.key !== "Escape")
     {
         return;
@@ -882,7 +887,10 @@ modeSelector.disabled = false;
 
 render();
 
-computerMove();
+splash.show(() =>
+{
+    computerMove();
+});
 
 // SERVICE WORKER REGISTRATION
 

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "custom-tic-tac-toe-";
-const CACHE_VERSION = "v2";
+const CACHE_VERSION = "v4";
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const APP_FILES = [
@@ -10,6 +10,7 @@ const APP_FILES = [
     "./css/themes.css",
     "./css/style.css",
     "./css/rules.css",
+    "./css/splash.css",
 
     "./js/board.js",
     "./js/game.js",
@@ -20,6 +21,7 @@ const APP_FILES = [
     "./js/storage.js",
     "./js/settings.js",
     "./js/rules.js",
+    "./js/splash.js",
     "./js/main.js",
 
     "./assets/icons/icon-192.png",

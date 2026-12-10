@@ -22,9 +22,48 @@
     <link rel="stylesheet" href="css/themes.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/rules.css">
+    <link rel="stylesheet" href="css/splash.css">
 </head>
 
 <body>
+
+    <!-- CUSTOM SPLASH SCREEN -->
+
+<div id="splash-screen" hidden>
+
+    <div id="splash-content">
+
+        <img id="splash-logo"
+             src="assets/icons/icon-512.png"
+             alt="Custom Tic Tac Toe Logo">
+
+        <h1 id="splash-title">
+            Custom Tic Tac Toe
+        </h1>
+
+        <p id="splash-version">
+            Version 1.0
+        </p>
+
+        <div id="splash-credit">
+
+            <p>Developed by</p>
+
+            <h2>Pranav Raveeswaran</h2>
+
+        </div>
+
+        <div id="splash-progress">
+            <div id="splash-progress-bar"></div>
+        </div>
+
+        <button id="splash-skip" type="button">
+            Tap anywhere to skip
+        </button>
+
+    </div>
+
+</div>
 
     <button id="settings-button"
             type="button"
@@ -303,6 +342,7 @@
     <script src="js/storage.js"></script>
     <script src="js/settings.js"></script>
     <script src="js/rules.js"></script>
+    <script src="js/splash.js"></script>
     <script src="js/main.js"></script>
 
 </body>
